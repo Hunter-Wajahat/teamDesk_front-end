@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+}
+/* :root{
+     --primary-60: #F6F8F6;
+     --secondary-30: #365922;
+     --primary-action-10: #16A34A;
+     --negative-button: #DC2626;
+
+     /* Spelling-compatible aliases */
+     /* --primery-color: var(--primary-60);
+     --secondry-color: var(--secondary-30);
+     --primery-action-buttons: var(--primary-action-10);
+     --negative-buttons: var(--negative-button);
+}  */
