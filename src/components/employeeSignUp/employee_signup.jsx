@@ -3,13 +3,25 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import "./empSign.css"
 import teamLogo from "../../assets/green_logo.png"
+import { useSubmitFormMutation } from "../../../redux/features/initialSlice/empSignUpSlice.js";
 
 const EmployeeSignup = () => {
+
+  const [submitForm, { isLoading, isSuccess, isError }] = useSubmitFormMutation();
+
      const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm()
+
+  
+   if(isError){
+    return <h1> there is an error while sign up!: {isError}</h1>
+   }
+   if(isLoading){
+    return <h1>Loading...</h1>
+   }
 
   return (
     <div className="min-h-screen bg-[#F6F8F6] flex items-center justify-center px-4 py-10">
@@ -32,7 +44,7 @@ const EmployeeSignup = () => {
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit(console.log)} className="space-y-5">
+        <form onSubmit={handleSubmit(submitForm)} className="space-y-5">
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -109,11 +121,11 @@ const EmployeeSignup = () => {
             <p>{errors.employeeCode?.message}</p>
           </div>
 
-          <button
+          <button disabled={isLoading}
             type="submit"
-            className="w-full bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold py-3 rounded-lg transition-colors"
+            className="cursor-pointer w-full bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold py-3 rounded-lg transition-colors"
           >
-            Create Account
+            {isLoading ? "Creating..." : "Create Account"}
           </button>
 
         </form>
