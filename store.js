@@ -1,7 +1,12 @@
 import { configureStore } from '@reduxjs/toolkit'
+import { authSlice } from './redux/features/initialSlice/empSignUpSlice.js'
 
 export const store = configureStore({
-  reducer: {}
+  reducer: {
+    [authSlice.reducerPath]: authSlice.reducer
+  },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(authSlice.middleware),
 })
 
 export default store
