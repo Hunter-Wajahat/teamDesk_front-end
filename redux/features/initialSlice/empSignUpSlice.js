@@ -1,6 +1,5 @@
 
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { Navigate } from 'react-router';
 
 export const authSlice = createApi({
   reducerPath: 'employee_auth',
@@ -22,7 +21,7 @@ export const authSlice = createApi({
         try {
           const { data } = await queryFulfilled;
 
-          localStorage.setItem('type', JSON.stringify(data));
+          localStorage.setItem('type', data.type);
           return window.location.href = "/"
         } catch (error) {
           console.log('Form submission failed:', error);
