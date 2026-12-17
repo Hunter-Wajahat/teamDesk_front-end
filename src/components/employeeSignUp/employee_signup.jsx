@@ -3,7 +3,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import "./empSign.css"
 import teamLogo from "../../assets/green_logo.png"
-import { useSubmitFormMutation } from "../../../redux/features/initialSlice/empSignUpSlice.js";
+import { useSubmitFormMutation } from "../../../redux/features/authSlice/empSignUpSlice.js";
 
 const EmployeeSignup = () => {
 
