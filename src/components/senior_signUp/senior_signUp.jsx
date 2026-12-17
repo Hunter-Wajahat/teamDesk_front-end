@@ -1,7 +1,7 @@
 
 import React from "react";
 import teamLogo from "../../assets/green_logo.png"
-import { useSeniorSubmitFormMutation } from "../../../redux/features/initialSlice/seniorSignUpSlice";
+import { useSeniorSubmitFormMutation } from "../../../redux/features/authSlice/seniorSignUpSlice";
 import { useForm } from "react-hook-form";
 
 
