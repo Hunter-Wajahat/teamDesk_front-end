@@ -13,7 +13,7 @@ const SideBar = () => {
 
   return (
     <>
-      <div className='relative z-50 w-2xs min-h-[100vh] bg-secondary-30 border-r border-white flex-col flex  gap-y-12'>
+      <div className='abslute z-50 w-2xs min-h-[100vh] bg-secondary-30 border-r border-white flex-col flex  gap-y-12 fixed'>
         <div>
 
           <img src={collegeLogo} alt="college logo" className='h-[100px]' />
@@ -21,7 +21,7 @@ const SideBar = () => {
 
         <div className=' flex justify-center w-[80%] gap-10'>
   
-          {uiType === "employee" ? <Employee_end /> : uiType === "hod" ? <HOD_end /> : uiType === "hr" ? <HR_end /> : null}
+          {uiType === "employee" ? <Employee_end /> : uiType === "HOD" ? <HOD_end /> : uiType === "HR" ? <HR_end /> : null}
         </div>
       </div>
     </>
