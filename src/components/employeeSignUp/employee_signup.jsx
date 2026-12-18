@@ -4,6 +4,8 @@ import { useForm } from "react-hook-form";
 import "./empSign.css"
 import teamLogo from "../../assets/green_logo.png"
 import { useSubmitFormMutation } from "../../../redux/features/authSlice/empSignUpSlice.js";
+import Loading from "../loader/loader";
+import ErrorScreen from "../errorScreen/error_screen";
 
 const EmployeeSignup = () => {
 
@@ -17,10 +19,10 @@ const EmployeeSignup = () => {
 
   
    if(isError){
-    return <h1> there is an error while sign up!: {isError}</h1>
+    return <ErrorScreen/>
    }
    if(isLoading){
-    return <h1>Loading...</h1>
+    return <Loading/>
    }
 
   return (
