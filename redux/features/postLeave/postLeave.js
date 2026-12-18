@@ -1,0 +1,35 @@
+
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+
+export const requestLeaveSlice = createApi({
+  reducerPath: 'post_leave',
+
+  baseQuery: fetchBaseQuery({
+    baseUrl: 'http://localhost:3000/employee',
+    credentials: 'include',
+  }),
+
+  endpoints: (builder) => ({
+    LeaveForm: builder.mutation({
+      query: (formData) => ({
+        url: '/submit_leave',
+        method: 'POST',
+        body: formData,
+      }),
+
+      async onQueryStarted(formData, { queryFulfilled }) {
+        try {
+          console.log(formData)
+          const { data } = await queryFulfilled;
+
+          
+          return window.location.href = "/"
+        } catch (error) {
+          console.log('Form submission failed:', error);
+        }
+      },
+    }),
+  }),
+});
+
+export const { useLeaveFormMutation } = requestLeaveSlice;
