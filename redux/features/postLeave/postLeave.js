@@ -17,13 +17,20 @@ export const requestLeaveSlice = createApi({
         body: formData,
       }),
 
+      transformResponse: (response, meta) => ({
+        body: response,
+        status: meta?.response?.status,
+      }),
+
       async onQueryStarted(formData, { queryFulfilled }) {
         try {
           console.log(formData)
-          const { data } = await queryFulfilled;
 
+          const { data } = await queryFulfilled;
+          console.log("exLeave", data.body.lastDate)
+          localStorage.setItem("exLeave", data.body.lastDate)
           
-          return window.location.href = "/"
+          // return window.location.href = "/"
         } catch (error) {
           console.log('Form submission failed:', error);
         }
