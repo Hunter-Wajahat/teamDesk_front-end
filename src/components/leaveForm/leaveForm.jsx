@@ -5,22 +5,40 @@ import { useForm } from "react-hook-form";
 import { useLeaveFormMutation } from "../../../redux/features/postLeave/postLeave.js";
 import Loading from "../loader/loader";
 import ErrorScreen from "../errorScreen/error_screen.jsx";
+import LeaveConflict from "../confilct409/leaveExist409.jsx";
+import LeavePending from "../coolDown/coolDown.jsx";
 
 const LeaveRequest = () => {
-     const [LeaveForm, { isLoading, isSuccess, isError }] = useLeaveFormMutation()
+    const [LeaveForm, { isLoading, isSuccess, isError, data, error }] = useLeaveFormMutation()
     const {
         register,
         handleSubmit,
         formState: { errors },
     } = useForm()
 
-    if(isLoading){
-        return <Loading/>
+    const leaveDateL = localStorage.getItem("exLeave")
+    const currentDate = new Date()
+    const leaveOrigin = new Date(leaveDateL)
+
+
+
+    if (isLoading) {
+        return <Loading />
     }
-    if(isError){
-        console.log(isError)
-        return <ErrorScreen/>
+    if (data?.status == 409) {
+        return <LeaveConflict />
     }
+    if (error?.status == 409) {
+        return <LeaveConflict />
+    }
+    if (isError) {
+        return <ErrorScreen />
+    }
+
+    if(currentDate < leaveOrigin){
+        return <LeavePending/>
+    }
+
 
     return (
         <div className="w-full min-h-full bg-white px-5 py-8 sm:px-8 lg:px-12 mt-20">
@@ -50,9 +68,9 @@ const LeaveRequest = () => {
             </div>
 
             {/* Form */}
-            <form 
-            className="w-full"
-            onSubmit={handleSubmit(LeaveForm)}
+            <form
+                className="w-full"
+                onSubmit={handleSubmit(LeaveForm)}
             >
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
@@ -67,7 +85,7 @@ const LeaveRequest = () => {
                             placeholder="Enter your full name"
                             className="w-full px-4 py-3 bg-[#F6F8F6] border border-gray-200 rounded-lg outline-none focus:border-[#16A34A] focus:ring-2 focus:ring-green-100 transition"
                             {...register("name", {
-                                required:"Enter your correct name!"
+                                required: "Enter your correct name!"
                             })}
                         />
                         <p>{errors.message?.name}</p>
@@ -83,7 +101,7 @@ const LeaveRequest = () => {
                             {...register("leaveType", {
                                 required: "please select a leave type!"
                             })}
-                            
+
                         >
                             <option value="">Select leave type</option>
                             <option value="casual">Casual Leave</option>
