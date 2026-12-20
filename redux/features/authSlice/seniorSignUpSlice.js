@@ -10,7 +10,7 @@ export const seniorAuthSlice = createApi({
   }),
 
   endpoints: (builder) => ({
-    submitForm: builder.mutation({
+    SeniorSubmitForm: builder.mutation({
       query: (formData) => ({
         url: '/admin/sign_in',
         method: 'POST',
@@ -19,6 +19,7 @@ export const seniorAuthSlice = createApi({
 
       async onQueryStarted(formData, { queryFulfilled }) {
         try {
+          console.log(formData)
           const { data } = await queryFulfilled;
 
           localStorage.setItem('type', data.type);
