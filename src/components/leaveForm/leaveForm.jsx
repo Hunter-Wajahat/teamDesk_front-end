@@ -153,11 +153,11 @@ const LeaveRequest = () => {
                         <input
                             type="date"
                             className="w-full px-4 py-3 bg-[#F6F8F6] border border-gray-200 rounded-lg outline-none focus:border-[#16A34A] focus:ring-2 focus:ring-green-100 transition text-gray-600"
-                            {...register("leaveStartDate", {
+                            {...register("leaveDate", {
                                 required: "Enter your leave date!"
                             })}
                         />
-                        <p>{errors.message?.leaveStartDate}</p>
+                        <p>{errors.message?.leaveDate}</p>
                     </div>
 
                     <div>
@@ -171,7 +171,7 @@ const LeaveRequest = () => {
                                 required: "Enter the ending date of your leave!"
                             })}
                         />
-                        <p>{errors.message?.leaveStartDate}</p>
+                        <p>{errors.message?.leaveEndDate}</p>
                     </div>
 
                     {/* Address */}
@@ -199,7 +199,7 @@ const LeaveRequest = () => {
                             rows="4"
                             placeholder="Explain the reason for your leave..."
                             className="w-full px-4 py-3 bg-[#F6F8F6] border border-gray-200 rounded-lg outline-none focus:border-[#16A34A] focus:ring-2 focus:ring-green-100 transition resize-none"
-                            {...register("reason", {
+                            {...register("leaveReason", {
                                 required: "Please explain the reason of your leave!"
                             })}
                         />
