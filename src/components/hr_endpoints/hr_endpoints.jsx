@@ -1,14 +1,27 @@
-import react from "react"
+import { Clock3, CheckCircle2, XCircle } from "lucide-react";
 
 function HR_end() {
     return (
-        <>
-        <ul className="flex flex-col gap-4 font-semibold text-[17px] text-white">
-            <a className="flex items-center gap-4 rounded-xl px-5 py-4 transition-all duration-300 hover:bg-white/10 hover:text-[#00fe5d] hover:translate-x-1 cursor-pointer">Pending Leaves</a>
-            <a className="flex items-center gap-4 rounded-xl px-5 py-4 transition-all duration-300 hover:bg-white/10 hover:text-[#00fe5d] hover:translate-x-1 cursor-pointer">Approved Leaves</a>
-            <a className="flex items-center gap-4 rounded-xl px-5 py-4 transition-all duration-300 hover:bg-white/10 hover:text-[#00fe5d] hover:translate-x-1 cursor-pointer">Declined Leaves</a>
+        <ul className="flex w-full flex-col gap-2 text-[15px] font-medium text-white">
+            <li>
+                <a className="flex w-full cursor-pointer items-center gap-3 rounded-xl px-4 py-3 transition-all duration-200 hover:translate-x-1 hover:bg-white/10 hover:text-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-200">
+                    <Clock3 size={20} className="shrink-0" />
+                    <span>Pending Leaves</span>
+                </a>
+            </li>
+            <li>
+                <a className="flex w-full cursor-pointer items-center gap-3 rounded-xl px-4 py-3 transition-all duration-200 hover:translate-x-1 hover:bg-white/10 hover:text-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-200">
+                    <CheckCircle2 size={20} className="shrink-0" />
+                    <span>Approved Leaves</span>
+                </a>
+            </li>
+            <li>
+                <a className="flex w-full cursor-pointer items-center gap-3 rounded-xl px-4 py-3 transition-all duration-200 hover:translate-x-1 hover:bg-white/10 hover:text-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-200">
+                    <XCircle size={20} className="shrink-0" />
+                    <span>Declined Leaves</span>
+                </a>
+            </li>
         </ul>
-        </>
     )
 }
 
