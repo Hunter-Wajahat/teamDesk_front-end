@@ -14,6 +14,8 @@ export const validateAuthSlice = createApi({
       query: () => ({
         url: '/validate_login',
         method: 'GET',
+        validateStatus: (response, body) =>
+          response.ok || (response.status === 401 && body?.loged_in === false),
       }),
     }),
   }),
