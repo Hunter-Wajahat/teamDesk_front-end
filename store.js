@@ -2,19 +2,28 @@ import { configureStore } from '@reduxjs/toolkit'
 import { authSlice } from './redux/features/authSlice/empSignUpSlice.js'
 import { seniorAuthSlice } from './redux/features/authSlice/seniorSignUpSlice.js'
 import { validateAuthSlice } from './redux/features/authSlice/validate_auth.js'
+import { requestLeaveSlice } from './redux/features/postLeave/postLeave.js'
+import { leaveStatusSlice } from './redux/features/employeeGets/leaveStatus.js'
+import { pendingLeavesSlice } from './redux/features/admin_actions/pendingLeaves.js'
 
 export const store = configureStore({
   reducer: {
     [authSlice.reducerPath]: authSlice.reducer,
     [seniorAuthSlice.reducerPath]: seniorAuthSlice.reducer,
-    [validateAuthSlice.reducerPath]: validateAuthSlice.reducer
+    [validateAuthSlice.reducerPath]: validateAuthSlice.reducer,
+    [requestLeaveSlice.reducerPath]: requestLeaveSlice.reducer,
+    [leaveStatusSlice.reducerPath]: leaveStatusSlice.reducer,
+    [pendingLeavesSlice.reducerPath]: pendingLeavesSlice.reducer
   },
   middleware: (getDefaultMiddleware) =>
 
     getDefaultMiddleware().concat(
       authSlice.middleware,
       seniorAuthSlice.middleware,
-      validateAuthSlice.middleware
+      validateAuthSlice.middleware,
+      requestLeaveSlice.middleware,
+      leaveStatusSlice.middleware,
+      pendingLeavesSlice.middleware
     ),
 })
 
