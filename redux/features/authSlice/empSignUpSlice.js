@@ -5,7 +5,7 @@ export const authSlice = createApi({
   reducerPath: 'employee_auth',
 
   baseQuery: fetchBaseQuery({
-    baseUrl: 'http://localhost:3000/auth',
+    baseUrl: `${import.meta.env.VITE_SERVER_URL}/auth`,
     credentials: 'include',
   }),
 
