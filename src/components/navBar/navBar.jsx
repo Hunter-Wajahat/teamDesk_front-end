@@ -1,16 +1,16 @@
-import React from 'react'
-
 const Navbar = () => {
   const currentDate = new Date()
   return (
-    <>
-      <nav className=' h-[90px] bg-secondary-30 flex justify-end gap-5 text-white fixed w-screen items-center pr-5'>
-        {/* <h1 className='font-bold text-2xl'>TeamDesk</h1> */}
-        <div className='font-medium text-2xl ' >{currentDate.toDateString().split(" ").join(', ')}</div>
-
-        
-      </nav>
-    </>
+    <header className="app-topbar">
+      <time className="app-date" dateTime={currentDate.toISOString().slice(0, 10)}>
+        {currentDate.toLocaleDateString(undefined, {
+          weekday: 'long',
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+        })}
+      </time>
+    </header>
   )
 }
 
