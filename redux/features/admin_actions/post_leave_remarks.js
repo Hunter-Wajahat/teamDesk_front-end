@@ -5,12 +5,12 @@ export const postRemarksSlice = createApi({
   reducerPath: 'post_remarks',
 
   baseQuery: fetchBaseQuery({
-    baseUrl: 'http://localhost:3000/admin',
+    baseUrl: `${import.meta.env.VITE_SERVER_URL}/admin`,
     credentials: 'include',
   }),
 
   endpoints: (builder) => ({
-    postRemarks: builder.mutation({
+    postLeaveRemarks: builder.mutation({
       query: (remarks) => ({
         url: '/post_remarks',
         method: 'POST',
@@ -27,7 +27,7 @@ export const postRemarksSlice = createApi({
           console.log(remarks)
 
           const { data } = await queryFulfilled;
-          console.log("remarks response", data.body.lastDate)
+          console.log("remarks response", data)
           
           
           // return window.location.href = "/"
