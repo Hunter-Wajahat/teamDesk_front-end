@@ -5,6 +5,7 @@ import { validateAuthSlice } from './redux/features/authSlice/validate_auth.js'
 import { requestLeaveSlice } from './redux/features/postLeave/postLeave.js'
 import { leaveStatusSlice } from './redux/features/employeeGets/leaveStatus.js'
 import { pendingLeavesSlice } from './redux/features/admin_actions/pendingLeaves.js'
+import { postRemarksSlice, usePostLeaveRemarksMutation } from './redux/features/admin_actions/post_leave_remarks.js'
 
 export const store = configureStore({
   reducer: {
@@ -13,7 +14,8 @@ export const store = configureStore({
     [validateAuthSlice.reducerPath]: validateAuthSlice.reducer,
     [requestLeaveSlice.reducerPath]: requestLeaveSlice.reducer,
     [leaveStatusSlice.reducerPath]: leaveStatusSlice.reducer,
-    [pendingLeavesSlice.reducerPath]: pendingLeavesSlice.reducer
+    [pendingLeavesSlice.reducerPath]: pendingLeavesSlice.reducer,
+    [postRemarksSlice.reducerPath]: postRemarksSlice.reducer
   },
   middleware: (getDefaultMiddleware) =>
 
@@ -23,7 +25,8 @@ export const store = configureStore({
       validateAuthSlice.middleware,
       requestLeaveSlice.middleware,
       leaveStatusSlice.middleware,
-      pendingLeavesSlice.middleware
+      pendingLeavesSlice.middleware,
+      postRemarksSlice.middleware
     ),
 })
 
