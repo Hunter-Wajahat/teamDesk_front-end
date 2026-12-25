@@ -1,5 +1,5 @@
 
-import React, {useState} from "react";
+import { useEffect, useRef, useState } from "react";
 import {
     Search,
     CalendarDays,
@@ -35,26 +35,54 @@ const formatLeaveDate = (value) => {
 };
 
 const PendingLeaves = () => {
-    const { data, isError, isLoading, isSuccess } = usePendingLeavesQuery()
+    const { data, isLoading, refetch } = usePendingLeavesQuery()
 
-    const [postRemarks, {isLoading: isPosting, isError: isPostingError}] = usePostLeaveRemarksMutation()
+    const [postRemarks, { isLoading: isPosting, isError: isPostingError, data: remarksPostingData }] = usePostLeaveRemarksMutation()
 
-
+    const dialogRef = useRef(null)
+    const [selectedLeave, setSelectedLeave] = useState(null)
     const {
         register,
         handleSubmit,
         formState: { errors },
+        setValue
     } = useForm()
 
     const [leaveAction, setleaveAction] = useState()
+
+    useEffect(() => {
+        if (!selectedLeave && dialogRef.current?.open) {
+            dialogRef.current.close()
+        }
+    }, [selectedLeave])
+
+    const openDecisionDialog = (leave, action) => {
+        setSelectedLeave(leave)
+        setleaveAction(action)
+        setValue("remarks", "")
+        setValue("requestID", leave._id)
+        setValue("approved", action === "approve")
+        dialogRef.current?.showModal()
+    }
+
+    const onSubmit = async (values) => {
+        try {
+            await postRemarks(values).unwrap()
+            await refetch()
+            setSelectedLeave(null)
+            setleaveAction(null)
+        } catch (error) {
+            console.error("Failed to submit leave decision:", error)
+        }
+    }
 
 
     if (isLoading) {
         return <Loading />
     }
 
-    if (!data) {
-        console.log(data)
+    if (remarksPostingData) {
+        console.log(remarksPostingData)
     }
 
     return (
@@ -116,7 +144,7 @@ const PendingLeaves = () => {
                     {/* Request 1 */}
                     {data.leavesData.length === 0 ? (<div className="gap-4 items-center px-5 sm:px-6 py-5 border-b border-gray-100 text-center border ">No Pending Leaves</div>) : (data.leavesData?.map((leaves) => (
 
-                         
+
                         <div key={leaves._id} className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center px-5 sm:px-6 py-5 border-b border-gray-100 hover:bg-[#F6F8F6]/60 transition-colors">
 
                             <div className="lg:col-span-4 flex items-center gap-3">
@@ -149,11 +177,15 @@ const PendingLeaves = () => {
 
                             <div className="lg:col-span-3 flex flex-wrap lg:justify-end gap-2">
 
-                                <button  onClick={()=>{setleaveAction("decline")}} command="show-modal" commandfor="post_remarks" className=" cursor-pointer flex items-center gap-1.5 px-3 py-2 rounded-lg bg-red-50 text-red-600 text-xs font-semibold hover:bg-red-100">
+                                <button onClick={() => openDecisionDialog(leaves, "decline")}
+                                    className=" cursor-pointer flex items-center gap-1.5 px-3 py-2 rounded-lg bg-red-50 text-red-600 text-xs font-semibold hover:bg-red-100">
                                     <X size={15} />
                                     Decline
                                 </button>
-                                <button onClick={()=>{setleaveAction("approve")}} command="show-modal" commandfor="post_remarks" className="cursor-pointer flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#16A34A] text-white text-xs font-semibold hover:bg-green-700">
+
+                                <button
+                                    onClick={() => openDecisionDialog(leaves, "approve")}
+                                    className="cursor-pointer flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#16A34A] text-white text-xs font-semibold hover:bg-green-700">
                                     <Check size={15} />
                                     Approve
                                 </button>
@@ -162,75 +194,6 @@ const PendingLeaves = () => {
                                     Details
                                 </button>
                             </div>
-
-
-                            {/* THE DIALOGUE */}
-                            <dialog
-                                id="post_remarks"
-                                className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border-0 bg-white p-0 text-gray-800 shadow-2xl backdrop:bg-black/40"
-                            >
-                                {isPosting ? <div className="flex items-start justify-between border-b border-gray-100 px-6 py-5">POSTING...</div> : 
-                                
-                                <form onSubmit={handleSubmit(postRemarks)} method="dialog">
-                                    <div className="flex items-start justify-between border-b border-gray-100 px-6 py-5">
-                                        <div>
-                                            <h2 className="text-lg font-bold text-[#365922]">Approve leave request</h2>
-                                            <p className="mt-1 text-sm text-gray-500">Add a remark before approving this application.</p>
-                                        </div>
-                                        <button
-                                            type="button"
-                                            commandfor="post_remarks"
-                                            command="close"
-                                            aria-label="Close"
-                                            className="ml-4 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-700"
-                                        >
-                                            <X size={18} />
-                                        </button>
-                                    </div>
-
-                                    <div className="px-6 py-5">
-                                        <label htmlFor="approval-remarks" className="mb-2 block text-sm font-semibold text-gray-700">
-                                            Remarks
-                                            {/* <span className="font-normal text-gray-400">(optional)</span> */}
-                                        </label>
-                                        <textarea
-                                            {...register("remarks", {
-                                                required: "Please Give Remarks!"
-                                            })}
-                                            id="approval-remarks"
-                                            rows="4"
-                                            placeholder="Write a message for the employee..."
-                                            className="w-full resize-none rounded-lg border border-gray-200 px-3.5 py-3 text-sm text-gray-700 outline-none placeholder:text-gray-400 focus:border-[#16A34A] focus:ring-2 focus:ring-[#16A34A]/10"
-                                        />
-                                        <p>{errors.remarks?.message}</p>
-                                    </div>
-
-                                    <div className="px-6 py-5 hidden">
-                                            <input type="text" value={leaves._id} {...register("requestID")} />
-                                            
-                                            <input type="radio"  {...register("approved", {value:leaveAction === "approve"})} />                                                                                                   
-                                    </div>
-
-                                    <div className="flex justify-end gap-3 border-t border-gray-100 bg-[#F6F8F6] px-6 py-4">
-                                        <button
-                                            type="button"
-                                            commandfor="post_remarks"
-                                            command="close"
-                                            className="cursor-pointer rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-50"
-                                        >
-                                            Cancel
-                                        </button>
-                                        <button
-                                            type="submit"
-                                            className={leaveAction == "approve" ? "flex cursor-pointer items-center gap-2 rounded-lg bg-[#16A34A] px-4 py-2.5 text-sm font-semibold text-white hover:bg-green-700" : "flex cursor-pointer items-center gap-2 rounded-lg bg-[#df1313] px-4 py-2.5 text-sm font-semibold text-white  hover:bg-[#ed1717]"}
-                                        >
-                                            <Check size={16} />
-                                            {leaveAction == "approve" ? "Approve request" : leaveAction == "decline" ? "Decline Request" : null}
-                                        </button>
-                                    </div>
-                                </form>
-                                }
-                            </dialog>
                         </div>
 
                     )))}
@@ -239,7 +202,77 @@ const PendingLeaves = () => {
 
                 </div>
 
+                <dialog
+                    ref={dialogRef}
+                    className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border-0 bg-white p-0 text-gray-800 shadow-2xl backdrop:bg-black/40"
+                >
+                    {isPosting ? (
+                        <div className="flex items-start justify-between border-b border-gray-100 px-6 py-5">
+                            POSTING...
+                        </div>
+                    ) : (
+                        <form onSubmit={handleSubmit(onSubmit)}>
+                            <div className="flex items-start justify-between border-b border-gray-100 px-6 py-5">
+                                <div>
+                                    <h2 className="text-lg font-bold text-[#365922]">
+                                        {leaveAction === "approve" ? "Approve leave request" : "Decline leave request"}
+                                    </h2>
+                                    <p className="mt-1 text-sm text-gray-500">
+                                        {selectedLeave?.name} — add a remark before submitting this decision.
+                                    </p>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() => setSelectedLeave(null)}
+                                    aria-label="Close"
+                                    className="ml-4 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-700"
+                                >
+                                    <X size={18} />
+                                </button>
+                            </div>
 
+                            <div className="px-6 py-5">
+                                <label htmlFor="approval-remarks" className="mb-2 block text-sm font-semibold text-gray-700">
+                                    Remarks
+                                </label>
+                                <textarea
+                                    {...register("remarks", {
+                                        required: "Please Give Remarks!"
+                                    })}
+                                    id="approval-remarks"
+                                    rows="4"
+                                    placeholder="Write a message for the employee..."
+                                    className="w-full resize-none rounded-lg border border-gray-200 px-3.5 py-3 text-sm text-gray-700 outline-none placeholder:text-gray-400 focus:border-[#16A34A] focus:ring-2 focus:ring-[#16A34A]/10"
+                                />
+                                <p>{errors.remarks?.message}</p>
+                                {isPostingError && <p role="alert">Could not submit this leave decision. Please try again.</p>}
+                            </div>
+
+                            <input type="hidden" {...register("requestID")} />
+                            <input type="hidden" {...register("approved")} />
+
+                            <div className="flex justify-end gap-3 border-t border-gray-100 bg-[#F6F8F6] px-6 py-4">
+                                <button
+                                    onClick={() => {
+                                        setleaveAction(null)
+                                        setSelectedLeave(null)
+                                    }}
+                                    type="button"
+                                    className="cursor-pointer rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-50"
+                                >
+                                    Cancel
+                                </button>
+                                <button
+                                    type="submit"
+                                    className={leaveAction === "approve" ? "flex cursor-pointer items-center gap-2 rounded-lg bg-[#16A34A] px-4 py-2.5 text-sm font-semibold text-white hover:bg-green-700" : "flex cursor-pointer items-center gap-2 rounded-lg bg-[#df1313] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#ed1717]"}
+                                >
+                                    <Check size={16} />
+                                    {leaveAction === "approve" ? "Approve request" : "Decline request"}
+                                </button>
+                            </div>
+                        </form>
+                    )}
+                </dialog>
 
                 {/* Footer */}
                 <p className="text-xs text-gray-400 mt-4 text-right">
