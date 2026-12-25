@@ -12,7 +12,7 @@ function HOD_end() {
                 </a>
             </li>
             <li>
-                <a className="flex w-full cursor-pointer items-center gap-3 rounded-xl px-4 py-3 transition-all duration-200 hover:translate-x-1 hover:bg-white/10 hover:text-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-200">
+                <a href="/approved_leaves" className="flex w-full cursor-pointer items-center gap-3 rounded-xl px-4 py-3 transition-all duration-200 hover:translate-x-1 hover:bg-white/10 hover:text-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-200">
                     <CheckCircle2 size={20} className="shrink-0" />
                     <span>Approved Leaves</span>
                 </a>
