@@ -12,7 +12,7 @@ export const leaveStatusSlice = createApi({
   endpoints: (builder) => ({
     leaveStatus: builder.query({
       query: () => ({
-        url: '/leave-status',
+        url: '/leave_status',
         method: 'GET',
       }),
     }),
