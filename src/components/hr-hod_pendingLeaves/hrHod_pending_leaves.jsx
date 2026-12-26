@@ -107,7 +107,7 @@ const PendingLeaves = () => {
                     <div className="flex items-center gap-3 bg-[#F6F8F6] border border-gray-200 rounded-xl px-4 py-3 w-fit">
                         <Clock3 size={20} className="text-amber-600" />
                         <div>
-                            <p className="text-lg font-bold text-[#365922] leading-5">{data.leavesData.length}</p>
+                            <p className="text-lg font-bold text-[#365922] leading-5">{data.leavesData?.length}</p>
                             <p className="text-xs text-gray-500">Pending Request(s)</p>
                         </div>
                     </div>
@@ -142,7 +142,7 @@ const PendingLeaves = () => {
                     </div>
 
                     {/* Request 1 */}
-                    {data.leavesData.length === 0 ? (<div className="gap-4 items-center px-5 sm:px-6 py-5 border-b border-gray-100 text-center border ">No Pending Leaves</div>) : (data.leavesData?.map((leaves) => (
+                    {data.leavesData?.length === 0 ? (<div className="gap-4 items-center px-5 sm:px-6 py-5 border-b border-gray-100 text-center border ">No Pending Leaves</div>) : (data.leavesData?.map((leaves) => (
 
 
                         <div key={leaves._id} className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center px-5 sm:px-6 py-5 border-b border-gray-100 hover:bg-[#F6F8F6]/60 transition-colors">
@@ -218,7 +218,7 @@ const PendingLeaves = () => {
                                         {leaveAction === "approve" ? "Approve leave request" : "Decline leave request"}
                                     </h2>
                                     <p className="mt-1 text-sm text-gray-500">
-                                        {selectedLeave?.name} — add a remark before submitting this decision.
+                                       add a remark before submitting this decision.
                                     </p>
                                 </div>
                                 <button
