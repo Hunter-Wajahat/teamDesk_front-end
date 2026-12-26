@@ -30,7 +30,7 @@ export const requestLeaveSlice = createApi({
           console.log("exLeave", data.body.lastDate)
           localStorage.setItem("exLeave", data.body.lastDate)
           
-          // return window.location.href = "/"
+          return window.location.href = "/leave_status"
         } catch (error) {
           console.log('Form submission failed:', error);
         }
