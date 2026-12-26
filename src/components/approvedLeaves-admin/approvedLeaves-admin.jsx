@@ -1,5 +1,6 @@
 
 import React, { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
 import {
     UserRound,
     Building2,
@@ -14,11 +15,19 @@ import {
 import { useApprovedLeavesQuery } from "../../../redux/features/admin_actions/approvedLeaves.js";
 import Loading from "../loader/loader.jsx";
 import ErrorScreen from "../errorScreen/error_screen.jsx";
+import SimpleLoading from "../loader/simpleLoader.jsx";
 
 const ApprovedLeaves = () => {
-    const { data, isLoading, isError } = useApprovedLeavesQuery()
+    const [filterData, setfilterData] = useState()
+    const { data, isLoading, isError } = useApprovedLeavesQuery(filterData)
+    const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm()
 
     const [approvedLeavesData, setapprovedLeavesData] = useState([])
+    
 
         useEffect(() => {
             setapprovedLeavesData(data?.leavesData)
@@ -64,17 +73,20 @@ const ApprovedLeaves = () => {
                 <div className="flex items-center gap-3 bg-[#F6F8F6] border border-gray-200 rounded-xl px-4 py-3 w-fit">
                     <CheckCircle2 size={22} className="text-[#16A34A]" />
                     <div>
-                        <p className="text-lg font-bold text-[#365922] leading-5">08</p>
+                        <p className="text-lg font-bold text-[#365922] leading-5">{approvedLeavesData?.length}</p>
                         <p className="text-xs text-gray-500">Approved Leaves</p>
                     </div>
                 </div>
             </div>
 
             {/* Filters */}
-            <div className="flex w-full  justify-between items-center mb-2 border border-gray-300 p-2 rounded-2xl">
+            <form onSubmit={handleSubmit((data)=> setfilterData(data) )} className="flex w-full  justify-between items-center mb-2 border border-gray-300 p-2 rounded-2xl">
                 <label className="block">
                     <span className="w-[100px] text-xs font-medium text-gray-500 mb-2">Employee name</span>
                     <input
+                    {...register("employee", {
+                        required: "Please enter search query!"
+                    })}
                         list="approved-employee-names"
                         placeholder="Select employee"
                         className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm text-gray-700 outline-none placeholder:text-gray-400 focus:border-[#16A34A]"
@@ -83,11 +95,15 @@ const ApprovedLeaves = () => {
                         <option value="Ahmed Khan" />
                         <option value="Usman Ali" />
                     </datalist>
+                    <p className="text-red">{errors.employee?.message}</p>
                 </label>
 
                 <label className="block">
                     <span className="w-[100px] text-xs font-medium text-gray-500 mb-2">Department</span>
                     <input
+                        {...register("department", {
+                            required: "Please enter search query"
+                        })}
                         list="approved-departments"
                         placeholder="Select department"
                         className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm text-gray-700 outline-none placeholder:text-gray-400 focus:border-[#16A34A]"
@@ -96,6 +112,7 @@ const ApprovedLeaves = () => {
                         <option value="IT Department" />
                         <option value="Finance Department" />
                     </datalist>
+                    <p className="text-red">{errors.department?.message}</p>
                 </label>
 
                 <button
@@ -105,10 +122,10 @@ const ApprovedLeaves = () => {
 
                     Filter
                 </button>
-            </div>
+            </form>
 
             {/* Approved Leave Card 1 */}
-            {approvedLeavesData?.map((leave_data)=>(
+            {isLoading ? <SimpleLoading/> : approvedLeavesData?.length === 0 ? (<div className="gap-4 items-center px-5 sm:px-6 py-5 border-b border-gray-100 text-center border ">No Approved Leave(s)</div>) : (approvedLeavesData?.map((leave_data)=>(
 
             
             <div key={leave_data._id} className="border border-gray-200 rounded-xl p-5 sm:p-6 mb-6">
@@ -218,7 +235,7 @@ const ApprovedLeaves = () => {
                                 <span className="text-xs font-semibold">HR Remarks</span>
                             </div>
                             <p className="text-sm text-gray-600 leading-6">
-                                {leave_data?.hrRemarks}
+                                {leave_data?.hrRmarks}
                             </p>
                         </div>
 
@@ -226,7 +243,7 @@ const ApprovedLeaves = () => {
                 </div>
 
             </div>
-            ))}
+            )))}
 
 
 
