@@ -11,9 +11,10 @@ export const approvedLeavesSlice = createApi({
 
   endpoints: (builder) => ({
     approvedLeaves: builder.query({
-      query: () => ({
+      query: (filterParams) => ({
         url: '/approved_leaves',
         method: 'GET',
+        params: filterParams,
       }),
     }),
   }),
