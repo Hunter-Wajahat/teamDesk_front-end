@@ -27,7 +27,7 @@ const LeaveStatus = () => {
         return <ErrorScreen />
     }
 
-    if(data.leave_status == false){
+    if(data?.leave_status == false){
         return <NoLeaveApplied/>
     }
     return (
