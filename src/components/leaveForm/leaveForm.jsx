@@ -19,6 +19,9 @@ const LeaveRequest = () => {
     const leaveDateL = localStorage.getItem("exLeave")
     const currentDate = new Date()
     const leaveOrigin = new Date(leaveDateL)
+    const localJsonData = localStorage.getItem("bioData")
+
+    const localData = JSON.parse(localJsonData)
 
 
 
@@ -35,8 +38,8 @@ const LeaveRequest = () => {
         return <ErrorScreen />
     }
 
-    if(currentDate < leaveOrigin){
-        return <LeavePending/>
+    if (currentDate < leaveOrigin) {
+        return <LeavePending />
     }
 
 
@@ -81,12 +84,15 @@ const LeaveRequest = () => {
                             Full Name
                         </label>
                         <input
+
+                            value={localData?.name}
                             type="text"
                             placeholder="Enter your full name"
                             className="w-full px-4 py-3 bg-[#F6F8F6] border border-gray-200 rounded-lg outline-none focus:border-[#16A34A] focus:ring-2 focus:ring-green-100 transition"
                             {...register("name", {
                                 required: "Enter your correct name!"
                             })}
+                            
                         />
                         <p>{errors.message?.name}</p>
                     </div>
@@ -119,12 +125,14 @@ const LeaveRequest = () => {
                             Designation
                         </label>
                         <input
+                            value={localData?.designation}
                             type="text"
                             placeholder="Enter your designation"
                             className="w-full px-4 py-3 bg-[#F6F8F6] border border-gray-200 rounded-lg outline-none focus:border-[#16A34A] focus:ring-2 focus:ring-green-100 transition"
                             {...register("designation", {
                                 required: "Please enter your designation!"
                             })}
+                            
                         />
                         <p>{errors.message?.designation}</p>
                     </div>
@@ -135,12 +143,14 @@ const LeaveRequest = () => {
                             Department
                         </label>
                         <input
+                            value={localData?.department}
                             type="text"
                             placeholder="Enter your department"
                             className="w-full px-4 py-3 bg-[#F6F8F6] border border-gray-200 rounded-lg outline-none focus:border-[#16A34A] focus:ring-2 focus:ring-green-100 transition"
                             {...register("department", {
                                 required: "Please enter your department!"
                             })}
+                            
                         />
                         <p>{errors.message?.department}</p>
                     </div>
