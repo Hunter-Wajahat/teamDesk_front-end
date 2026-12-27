@@ -21,7 +21,8 @@ export const authSlice = createApi({
         try {
           const { data } = await queryFulfilled;
 
-          localStorage.setItem('type', data.type);
+           localStorage.setItem('type', data.type);
+           localStorage.setItem("bioData", JSON.stringify(data) )
           return window.location.href = "/"
         } catch (error) {
           console.log('Form submission failed:', error);
