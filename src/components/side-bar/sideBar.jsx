@@ -3,6 +3,7 @@ import Employee_end from '../employee_endpoints/employee_end'
 import HOD_end from '../hod_endpoints/hod_ends'
 import HR_end from '../hr_endpoints/hr_endpoints'
 
+
 const SideBar = () => {
 
   const uiType = localStorage.getItem("type");
