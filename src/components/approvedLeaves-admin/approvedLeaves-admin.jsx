@@ -235,7 +235,7 @@ const ApprovedLeaves = () => {
                                 <span className="text-xs font-semibold">HR Remarks</span>
                             </div>
                             <p className="text-sm text-gray-600 leading-6">
-                                {leave_data?.hrRmarks}
+                                {leave_data?.hrRemarks}
                             </p>
                         </div>
 
