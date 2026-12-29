@@ -40,7 +40,9 @@ const PendingLeaves = () => {
     const [postRemarks, { isLoading: isPosting, isError: isPostingError, data: remarksPostingData }] = usePostLeaveRemarksMutation()
 
     const dialogRef = useRef(null)
+    const detailsDialogRef = useRef(null)
     const [selectedLeave, setSelectedLeave] = useState(null)
+    const [detailsLeave, setDetailsLeave] = useState(null)
     const {
         register,
         handleSubmit,
@@ -63,6 +65,11 @@ const PendingLeaves = () => {
         setValue("requestID", leave._id)
         setValue("approved", action === "approve")
         dialogRef.current?.showModal()
+    }
+
+    const openDetailsDialog = (leave) => {
+        setDetailsLeave(leave)
+        detailsDialogRef.current?.showModal()
     }
 
     const onSubmit = async (values) => {
@@ -189,7 +196,10 @@ const PendingLeaves = () => {
                                     <Check size={15} />
                                     Approve
                                 </button>
-                                <button className="cursor-pointer flex items-center gap-1.5 px-3 py-2 rounded-lg border border-gray-200 text-gray-600 text-xs font-semibold hover:bg-gray-50">
+                                <button
+                                    onClick={() => openDetailsDialog(leaves)}
+                                    className="cursor-pointer flex items-center gap-1.5 px-3 py-2 rounded-lg border border-gray-200 text-gray-600 text-xs font-semibold hover:bg-gray-50"
+                                >
                                     <Eye size={15} />
                                     Details
                                 </button>
@@ -199,8 +209,133 @@ const PendingLeaves = () => {
                     )))}
 
 
+                    <dialog
+                        ref={detailsDialogRef}
+                        onClose={() => setDetailsLeave(null)}
+                        aria-labelledby="leave-details-title"
+                        className="m-auto w-[calc(100%-2rem)] max-w-5xl max-h-[90vh] overflow-hidden rounded-2xl border-0 bg-white p-0 text-gray-800 shadow-2xl backdrop:bg-black/40"
+                    >
+                        <div className="bg-white">
+
+                            {/* Header */}
+                            <div className="flex items-center justify-between px-5 sm:px-7 py-5 border-b border-gray-100">
+                                <div>
+                                    <p className="text-xs font-semibold text-[#16A34A] mb-1">
+                                        Leave Management
+                                    </p>
+                                    <h2 id="leave-details-title" className="text-xl font-bold text-[#365922]">
+                                        Leave Request Details
+                                    </h2>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    onClick={() => detailsDialogRef.current?.close()}
+                                    aria-label="Close leave details"
+                                    className="w-9 h-9 flex items-center justify-center rounded-lg text-gray-400 hover:bg-gray-100"
+                                >
+                                    <X size={21} />
+                                </button>
+                            </div>
+
+                            {/* Content */}
+                            <div className="px-5 sm:px-7 py-6 overflow-y-auto max-h-[65vh]">
+
+                                {/* Employee Information */}
+                                <h3 className="text-sm font-bold text-[#365922] mb-5">
+                                    Employee Information
+                                </h3>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-7">
+                                    <div>
+                                        <p className="text-xs text-gray-400 mb-2">Employee Name</p>
+                                        <p className="text-sm font-semibold text-gray-800">{detailsLeave?.name || "Not provided"}</p>
+                                    </div>
+
+                                    <div>
+                                        <p className="text-xs text-gray-400 mb-2">Designation</p>
+                                        <p className="text-sm font-semibold text-gray-800">{detailsLeave?.designation || "Not provided"}</p>
+                                    </div>
+
+                                    <div>
+                                        <p className="text-xs text-gray-400 mb-2">Department</p>
+                                        <p className="text-sm font-semibold text-gray-800">{detailsLeave?.department || "Not provided"}</p>
+                                    </div>
+                                </div>
+
+                                <div className="border-t border-gray-100 my-6" />
+
+                                {/* Leave Information */}
+                                <h3 className="text-sm font-bold text-[#365922] mb-5">
+                                    Leave Information
+                                </h3>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-7">
+                                    <div>
+                                        <p className="text-xs text-gray-400 mb-2">Leave Type</p>
+                                        <p className="text-sm font-semibold text-gray-800">{detailsLeave?.leaveType || "Not provided"}</p>
+                                    </div>
+
+                                    <div>
+                                        <p className="text-xs text-gray-400 mb-2">From</p>
+                                        <p className="text-sm font-semibold text-gray-800">{formatLeaveDate(detailsLeave?.leaveDate?.from)}</p>
+                                    </div>
+
+                                    <div>
+                                        <p className="text-xs text-gray-400 mb-2">To</p>
+                                        <p className="text-sm font-semibold text-gray-800">{formatLeaveDate(detailsLeave?.leaveDate?.to)}</p>
+                                    </div>
+
+                                    <div>
+                                        <p className="text-xs text-gray-400 mb-2">Leave Duration</p>
+                                        <p className="text-sm font-semibold text-gray-800">
+                                            {detailsLeave?.leaveDate?.totalDays ?? "Not provided"}
+                                            {detailsLeave?.leaveDate?.totalDays != null ? " day(s)" : ""}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div className="border-t border-gray-100 my-6" />
+
+                                {/* Additional Details */}
+                                <div className="space-y-5">
+                                    <div>
+                                        <p className="text-xs text-gray-400 mb-2">Address During Leave</p>
+                                        <div className="bg-[#F6F8F6] rounded-lg p-4">
+                                            <p className="text-sm text-gray-700 leading-6">{detailsLeave?.address || "Not provided"}</p>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <p className="text-xs text-gray-400 mb-2">Reason for Leave</p>
+                                        <div className="bg-[#F6F8F6] rounded-lg p-4">
+                                            <p className="text-sm text-gray-700 leading-6">{detailsLeave?.leaveReason || "Not provided"}</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            {/* Footer */}
+                            <div className="flex justify-end px-5 sm:px-7 py-4 border-t border-gray-100 bg-gray-50">
+                                <button
+                                    type="button"
+                                    onClick={() => detailsDialogRef.current?.close()}
+                                    className="cursor-pointer  px-6 py-2.5 rounded-lg bg-[#e30000] text-white text-sm font-semibold hover:bg-[#9f0000]"
+                                >
+                                    Close
+                                </button>
+                            </div>
+
+                        </div>
+                    </dialog>
+
 
                 </div>
+
+
+
+
 
                 <dialog
                     ref={dialogRef}
@@ -218,7 +353,7 @@ const PendingLeaves = () => {
                                         {leaveAction === "approve" ? "Approve leave request" : "Decline leave request"}
                                     </h2>
                                     <p className="mt-1 text-sm text-gray-500">
-                                       add a remark before submitting this decision.
+                                        add a remark before submitting this decision.
                                     </p>
                                 </div>
                                 <button
