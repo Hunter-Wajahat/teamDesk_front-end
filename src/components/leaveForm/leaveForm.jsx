@@ -109,11 +109,8 @@ const LeaveRequest = () => {
                             })}
 
                         >
-                            <option value="">Select leave type</option>
-                            <option value="casual">Casual Leave</option>
-                            <option value="sick">Sick Leave</option>
-                            <option value="annual">Annual Leave</option>
-                            <option value="emergency">Emergency Leave</option>
+                          
+                            <option value="Paid">Paid Leave</option>
                             <option value="unpaid">Unpaid Leave</option>
                         </select>
                         <p>{errors.message?.leaveType}</p>
