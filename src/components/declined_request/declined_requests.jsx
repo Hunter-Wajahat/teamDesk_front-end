@@ -61,7 +61,7 @@ const DeclinedLeaves = () => {
             </div>
 
             {/* Declined Request 1 */}
-            {isLoading ? <SimpleLoading /> : DeclinedLeavesData?.leavesData?.length === 0 ? (<div className="gap-4 items-center px-5 sm:px-6 py-5 border-b border-gray-100 text-center border ">No Approved Leave(s)</div>) : (DeclinedLeavesData?.leavesData?.map((leaveData) => (
+            {isLoading ? <SimpleLoading /> : DeclinedLeavesData?.leavesData?.length === 0 ? (<div className="gap-4 items-center px-5 sm:px-6 py-5 border-b border-gray-100 text-center border ">No Declined Leaves</div>) : (DeclinedLeavesData?.leavesData?.map((leaveData) => (
 
 
                 <div className="border border-gray-200 rounded-xl p-5 sm:p-6 mb-6">
