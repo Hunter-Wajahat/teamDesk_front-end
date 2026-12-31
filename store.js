@@ -1,6 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit'
 import { authSlice } from './redux/features/authSlice/empSignUpSlice.js'
 import { seniorAuthSlice } from './redux/features/authSlice/seniorSignUpSlice.js'
+import { adminLoginSlice } from './redux/features/authSlice/admin_login.js'
 import { validateAuthSlice } from './redux/features/authSlice/validate_auth.js'
 import { requestLeaveSlice } from './redux/features/postLeave/postLeave.js'
 import { leaveStatusSlice } from './redux/features/employeeGets/leaveStatus.js'
@@ -14,6 +15,7 @@ export const store = configureStore({
   reducer: {
     [authSlice.reducerPath]: authSlice.reducer,
     [seniorAuthSlice.reducerPath]: seniorAuthSlice.reducer,
+    [adminLoginSlice.reducerPath]: adminLoginSlice.reducer,
     [validateAuthSlice.reducerPath]: validateAuthSlice.reducer,
     [requestLeaveSlice.reducerPath]: requestLeaveSlice.reducer,
     [leaveStatusSlice.reducerPath]: leaveStatusSlice.reducer,
@@ -28,6 +30,7 @@ export const store = configureStore({
     getDefaultMiddleware().concat(
       authSlice.middleware,
       seniorAuthSlice.middleware,
+      adminLoginSlice.middleware,
       validateAuthSlice.middleware,
       requestLeaveSlice.middleware,
       leaveStatusSlice.middleware,
